@@ -27,6 +27,7 @@ There are no automated tests. Verify changes by loading the page and playing man
 - **Line clearing** (`clearLines`): scans bottom-up, removes full rows, unshifts empty rows at top.
 - **Scoring**: `LINE_SCORES = [0, 100, 300, 500, 800]` × current level; hard drop = 2 pts/cell, soft drop = 1 pt/row.
 - **Leveling**: level increases every 10 lines; `dropInterval = max(100, 1000 - (level - 1) * 90)` ms.
+- **Skins** (`SKINS`, `setSkin`): cada skin define `colors` (10 entradas), `grid` opcional y `drawBlock`; el `drawBlock` global delega en la skin activa. Preferencia en `localStorage` `tetris-skin` (retro|neon|pastel|pixel); clase `skin-<nombre>` en `body`. Select `#skin-select`.
 - **Ghost piece** (`ghostY`): projects current piece straight down, drawn with `globalAlpha = 0.2`.
 
 Flow: `init()` builds the board, seeds `next`, calls `spawn()` (moves `next` → `current`, generates new `next`), starts the RAF loop. `spawn()` colliding immediately triggers `endGame()`.
