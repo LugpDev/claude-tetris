@@ -28,6 +28,7 @@ There are no automated tests. Verify changes by loading the page and playing man
 - **Scoring**: `LINE_SCORES = [0, 100, 300, 500, 800]` × current level; hard drop = 2 pts/cell, soft drop = 1 pt/row.
 - **Leveling**: level increases every 10 lines; `dropInterval = max(100, 1000 - (level - 1) * 90)` ms.
 - **Ghost piece** (`ghostY`): projects current piece straight down, drawn with `globalAlpha = 0.2`.
+- **Menú de pausa**: `P`/`Esc` → `togglePause()` muestra `#pause-menu` (separado de `#overlay`, que es solo game over). Teclas de juego bloqueadas mientras `paused`; al reanudar, `inputGuardUntil` ignora teclas ~150ms. `#pause-extra` es un hueco para ajustes extra.
 
 Flow: `init()` builds the board, seeds `next`, calls `spawn()` (moves `next` → `current`, generates new `next`), starts the RAF loop. `spawn()` colliding immediately triggers `endGame()`.
 
