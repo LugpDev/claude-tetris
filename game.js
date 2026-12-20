@@ -276,12 +276,140 @@ function drawNext() {
       drawBlock(nextCtx, offX + c, offY + r, shape[r][c], NB);
 }
 
+// ---- Records (localStorage: tetris-records / tetris-stats) ----
+const RECORDS_KEY = 'tetris-records';
+const STATS_KEY = 'tetris-stats';
+const MAX_RECORDS = 5;
+const recBox = document.getElementById('rec-box');
+const recNew = document.getElementById('rec-new');
+const recForm = document.getElementById('rec-form');
+const recName = document.getElementById('rec-name');
+const recTable = document.getElementById('rec-table');
+const recReset = document.getElementById('rec-reset');
+let pendingRecord = null; // partida en espera de nombre
+let savedRecord = null;   // entrada recién guardada (para resaltar)
+
+function loadRecords() {
+  try {
+    const data = JSON.parse(localStorage.getItem(RECORDS_KEY));
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter(r => r && typeof r.score === 'number')
+      .sort((a, b) => b.score - a.score)
+      .slice(0, MAX_RECORDS);
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveRecords(list) {
+  try { localStorage.setItem(RECORDS_KEY, JSON.stringify(list)); } catch (e) { /* sin almacenamiento */ }
+}
+
+function qualifiesForRecord(sc) {
+  if (sc <= 0) return false;
+  const list = loadRecords();
+  return list.length < MAX_RECORDS || sc > list[list.length - 1].score;
+}
+
+// Reutilizable: dibuja la tabla de records en `container`.
+// `highlight` = entrada a resaltar (objeto guardado por addRecord).
+function renderRecordsTable(container, highlight) {
+  const list = loadRecords();
+  container.textContent = '';
+  if (!list.length) {
+    const p = document.createElement('p');
+    p.className = 'rec-empty';
+    p.textContent = 'Sin records todavía';
+    container.appendChild(p);
+    return;
+  }
+  const table = document.createElement('table');
+  table.className = 'rec-table';
+  const head = table.createTHead().insertRow();
+  ['#', 'Nombre', 'Puntos', 'Líneas', 'Nivel'].forEach(t => {
+    const th = document.createElement('th');
+    th.textContent = t;
+    head.appendChild(th);
+  });
+  const body = table.createTBody();
+  list.forEach((r, i) => {
+    const tr = body.insertRow();
+    if (highlight && r.date === highlight.date && r.name === highlight.name && r.score === highlight.score) {
+      tr.className = 'rec-current';
+    }
+    [i + 1, r.name, Number(r.score).toLocaleString(), r.lines, r.level].forEach(v => {
+      tr.insertCell().textContent = v;
+    });
+  });
+  container.appendChild(table);
+}
+
+function addRecord(entry) {
+  const list = loadRecords();
+  list.push(entry);
+  list.sort((a, b) => b.score - a.score);
+  saveRecords(list.slice(0, MAX_RECORDS));
+}
+
+function hideRecordsUI() {
+  pendingRecord = null;
+  savedRecord = null;
+  recBox.classList.add('hidden');
+  recForm.classList.add('hidden');
+  recNew.classList.add('hidden');
+}
+
+function showRecordsUI() {
+  recBox.classList.remove('hidden');
+  const qualifies = qualifiesForRecord(score);
+  pendingRecord = qualifies ? { score, lines, level } : null;
+  recForm.classList.toggle('hidden', !qualifies);
+  recNew.classList.toggle('hidden', !qualifies);
+  renderRecordsTable(recTable, null);
+  if (qualifies) {
+    recName.value = '';
+    setTimeout(() => recName.focus(), 400); // evita capturar teclas repetidas del juego
+  }
+}
+
+function submitRecord() {
+  if (!pendingRecord) return;
+  const entry = {
+    name: recName.value.trim().slice(0, 12) || 'Anónimo',
+    score: pendingRecord.score,
+    lines: pendingRecord.lines,
+    level: pendingRecord.level,
+    date: new Date().toISOString()
+  };
+  pendingRecord = null;
+  savedRecord = entry;
+  addRecord(entry);
+  recForm.classList.add('hidden');
+  renderRecordsTable(recTable, entry);
+}
+
+recForm.addEventListener('submit', e => {
+  e.preventDefault();
+  submitRecord();
+});
+
+recReset.addEventListener('click', () => {
+  if (!confirm('¿Borrar todos los records y estadísticas?')) return;
+  try {
+    localStorage.removeItem(RECORDS_KEY);
+    localStorage.removeItem(STATS_KEY);
+  } catch (e) { /* sin almacenamiento */ }
+  renderRecordsTable(recTable, null);
+});
+
 function endGame() {
   gameOver = true;
   cancelAnimationFrame(animId);
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  showRecordsUI();
 }
 
 function togglePause() {
@@ -294,6 +422,7 @@ function togglePause() {
     cancelAnimationFrame(animId);
     overlayTitle.textContent = 'PAUSA';
     overlayScore.textContent = '';
+    hideRecordsUI();
     overlay.classList.remove('hidden');
   }
 }
@@ -330,11 +459,14 @@ function init() {
   spawn();
   updateHUD();
   overlay.classList.add('hidden');
+  hideRecordsUI();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
 
 document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; // no robar teclas al escribir
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {

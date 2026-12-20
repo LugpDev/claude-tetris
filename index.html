@@ -57,6 +57,15 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="rec-box" class="rec-box hidden">
+          <p id="rec-new" class="rec-new hidden">¡Nuevo récord!</p>
+          <form id="rec-form" class="rec-form hidden">
+            <input id="rec-name" type="text" maxlength="12" placeholder="Tu nombre" autocomplete="off" />
+            <button type="submit" id="rec-save">Guardar</button>
+          </form>
+          <div id="rec-table"></div>
+          <button type="button" id="rec-reset">Borrar records</button>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>

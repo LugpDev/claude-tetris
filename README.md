@@ -158,9 +158,15 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 03-tetris/
 ├── index.html      # Estructura del DOM y canvas
 ├── style.css       # Estilos del juego (dark theme)
-├── game.js         # Toda la lógica del Tetris (~300 líneas)
+├── game.js         # Toda la lógica del Tetris
 └── README.md
 ```
+
+---
+
+## Records
+
+Al terminar la partida, si la puntuación entra en el top 5 se pide un nombre (máx. 12 caracteres) y se guarda en `localStorage` (`tetris-records`). El botón «Borrar records» elimina `tetris-records` y `tetris-stats`.
 
 ---
 

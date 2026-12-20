@@ -255,3 +255,73 @@ kbd {
 .switch input:checked + .slider::before {
   transform: translateX(18px);
 }
+
+/* ---- Records ---- */
+.rec-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.rec-box.hidden,
+.rec-form.hidden,
+.rec-new.hidden {
+  display: none;
+}
+
+.rec-new {
+  color: var(--overlay-score-color);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.rec-form {
+  display: flex;
+  gap: 6px;
+}
+
+.rec-form input {
+  width: 110px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--grid-line);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#rec-save,
+#rec-reset {
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#rec-reset {
+  background: transparent;
+  color: var(--overlay-title-color);
+  border: 1px solid var(--overlay-title-color);
+}
+
+.rec-table {
+  border-collapse: collapse;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.rec-table th,
+.rec-table td {
+  padding: 3px 8px;
+  text-align: center;
+}
+
+.rec-table tr.rec-current td {
+  background: var(--overlay-score-color);
+  color: var(--btn-color);
+  font-weight: 700;
+}
