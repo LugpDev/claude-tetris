@@ -255,3 +255,20 @@ kbd {
 .switch input:checked + .slider::before {
   transform: translateX(18px);
 }
+
+/* ---- Skins ---- */
+#skin-select {
+  background: var(--kbd-bg);
+  color: var(--fg);
+  border: 1px solid var(--kbd-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+
+body.skin-neon #board,
+body.skin-neon #next-canvas {
+  background: #000;
+  border-color: #00fff7;
+  box-shadow: 0 0 16px rgba(0, 255, 247, 0.4);
+}
