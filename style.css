@@ -255,3 +255,24 @@ kbd {
 .switch input:checked + .slider::before {
   transform: translateX(18px);
 }
+
+/* ---- Pantalla de inicio y estadísticas ---- */
+.stats-box { margin-top: 8px; font-size: 14px; }
+.stats-box p { margin: 4px 0; }
+.start-box { min-width: 280px; }
+.start-title {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 36px;
+  letter-spacing: 10px;
+  color: var(--title-color);
+  text-shadow: 0 0 20px var(--title-shadow);
+  margin-bottom: 16px;
+}
+.start-hint { font-size: 12px; color: var(--controls-color); margin: 8px 0 16px; }
+.start-section { margin-top: 12px; font-size: 14px; }
+.start-section p { margin: 4px 0; }
+.start-records { list-style-position: inside; margin-top: 6px; font-size: 14px; text-align: left; }
+.start-records li { padding: 2px 0; }
+.start-records .empty { list-style: none; text-align: center; color: var(--controls-color); }
+.stats-box.hidden { display: none; }
+#start-screen { position: fixed; border-radius: 0; }

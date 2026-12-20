@@ -97,7 +97,8 @@ El juego se compone de tres archivos que cooperan:
 Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
-- Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
+- Un panel lateral con `SCORE`, `LINES`, `LEVEL`, `COMBO` (líneas consecutivas en piezas seguidas), vista de la siguiente pieza y la lista de controles.
+- Pantalla de inicio (botón «Jugar» o `Enter`) con el top 5 de records, mejor combo y líneas máximas. Las estadísticas (`tetris-stats`) se guardan en `localStorage` al terminar la partida y se muestran en el Game Over.
 - Un overlay para los estados **PAUSA** y **GAME OVER**.
 
 ### 2. `style.css`
