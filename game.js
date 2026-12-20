@@ -47,6 +47,12 @@ const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 const themeSwitch = document.getElementById('theme-switch');
+const startLevelSelect = document.getElementById('start-level');
+
+const START_LEVEL_KEY = 'tetris-start-level';
+const MAX_START_LEVEL = 15;
+let startLevel = 1;      // valor del selector (próxima partida)
+let gameStartLevel = 1;  // nivel inicial de la partida en curso
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId, bombPending;
 let gridLineColor, blockHighlight;
@@ -143,8 +149,8 @@ function clearLines() {
     const prevLines = lines;
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
-    level = Math.floor(lines / 10) + 1;
-    dropInterval = Math.max(100, 1000 - (level - 1) * 90);
+    level = Math.max(gameStartLevel, Math.floor(lines / 10) + 1);
+    dropInterval = intervalForLevel(level);
     if (Math.floor(lines / BOMB_INTERVAL) > Math.floor(prevLines / BOMB_INTERVAL)) {
       bombPending = true;
     }
@@ -288,6 +294,7 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    overlay.classList.add('hidden');
     lastTime = performance.now();
     loop(lastTime);
   } else {
@@ -315,15 +322,42 @@ function loop(ts) {
   animId = requestAnimationFrame(loop);
 }
 
+function intervalForLevel(lv) {
+  return Math.max(100, 1000 - (lv - 1) * 90);
+}
+
+function loadStartLevel() {
+  let n = 1;
+  try { n = parseInt(localStorage.getItem(START_LEVEL_KEY), 10); } catch (e) {}
+  return n >= 1 && n <= MAX_START_LEVEL ? n : 1;
+}
+
+function initStartLevelSelect() {
+  for (let i = 1; i <= MAX_START_LEVEL; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = i;
+    startLevelSelect.appendChild(opt);
+  }
+  startLevelSelect.value = startLevel;
+  // Aplica a la próxima partida; no roba el foco del juego
+  startLevelSelect.addEventListener('change', () => {
+    startLevel = parseInt(startLevelSelect.value, 10) || 1;
+    try { localStorage.setItem(START_LEVEL_KEY, startLevel); } catch (e) {}
+    startLevelSelect.blur();
+  });
+}
+
 function init() {
   board = createBoard();
   score = 0;
   lines = 0;
-  level = 1;
+  gameStartLevel = startLevel;
+  level = gameStartLevel;
   paused = false;
   gameOver = false;
   bombPending = false;
-  dropInterval = 1000;
+  dropInterval = intervalForLevel(level);
   dropAccum = 0;
   lastTime = performance.now();
   next = randomPiece();
@@ -361,5 +395,7 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
+startLevel = loadStartLevel();
+initStartLevelSelect();
 setTheme(localStorage.getItem(THEME_KEY) || 'dark', false);
 init();

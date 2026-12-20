@@ -255,3 +255,18 @@ kbd {
 .switch input:checked + .slider::before {
   transform: translateX(18px);
 }
+
+/* Selector de nivel inicial (dentro del overlay) */
+.start-level-box {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.start-level-box select {
+  font: inherit;
+  padding: 2px 6px;
+}
