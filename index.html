@@ -35,6 +35,11 @@
         </div>
 
         <div class="panel-section">
+          <span class="label">COMBO</span>
+          <span class="value" id="combo">0</span>
+        </div>
+
+        <div class="panel-section">
           <span class="label">NEXT</span>
           <canvas id="next-canvas" width="120" height="120"></canvas>
         </div>
@@ -57,7 +62,27 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="stats-box" class="stats-box hidden">
+          <p>Mejor combo: <strong id="stats-combo">0</strong></p>
+          <p>Líneas máximas: <strong id="stats-lines">0</strong></p>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="start-screen" class="overlay">
+    <div class="overlay-box start-box">
+      <p class="start-title">TETRIS</p>
+      <button id="start-btn">Jugar</button>
+      <p class="start-hint">o pulsa <kbd>Enter</kbd></p>
+      <div class="start-section">
+        <span class="label">TOP 5</span>
+        <ol id="start-records" class="start-records"></ol>
+      </div>
+      <div class="start-section">
+        <p>Mejor combo: <strong id="start-combo">0</strong></p>
+        <p>Líneas máximas: <strong id="start-lines">0</strong></p>
       </div>
     </div>
   </div>
